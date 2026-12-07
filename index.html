@@ -148,12 +148,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .clues li.f{background:var(--ok);color:#123;border-color:transparent}
 </style>
 <a class="homel" href="#">← Inicio</a><div class="top"><span class="step">PRUEBA 4 DE 6</span><span class="mini"></span></div>
-<h2>Sopa de letras de Mami</h2>
-<p class="lead">Aquí se esconden 8 palabras sobre ti, pero no te digo cuáles: solo tienes las pistas. Pueden ir en horizontal, en vertical, en diagonal y también del revés. Toca la primera letra de una palabra y luego la última.</p>
+<h2>Sopa de letras viajera</h2>
+<p class="lead">Aquí se esconden 5 lugares a los que hemos ido juntas, pero no te digo cuáles: solo tienes las pistas. Pueden ir en horizontal, en vertical, en diagonal y también del revés. Toca la primera letra de una palabra y luego la última.</p>
 <div class="ws" id="ws"></div>
 <ul class="clues" id="clues"></ul>
 <p class="msg small center" id="wmsg" aria-live="polite"></p>
-<div class="hint"><button class="btn ghost hb">Ver pista</button><button class="btn ghost skip">Saltar (prueba)</button><p class="ht" hidden>Empieza por la más larga: tu plato estrella, de 11 letras. Las palabras van sin tildes.</p></div>
+<div class="hint"><button class="btn ghost hb">Ver pista</button><button class="btn ghost skip">Saltar (prueba)</button><p class="ht" hidden>Empieza por la más larga, la ciudad alemana de 8 letras. Las palabras van sin tildes.</p></div>
 </section>
 
 <section class="scr st" id="s5" data-n="5">
@@ -341,7 +341,7 @@ $('#sp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('#pk').addEventListener('click',()=>{const p=$('#peek');p.hidden=!p.hidden;$('#pk').textContent=p.hidden?'Ver la foto':'Ocultar la foto'});
 
 /* 4 · sopa de letras */
-const N=12,WD=[['GAZPACHUELO','Tu plato estrella'],['TORTILLA','…de patatas'],['PIZZA','Tu otra debilidad'],['RIHANNA','La diva de la casa'],['GIMNASIO','Donde vas cada día'],['UNICAJA','Tu banco de toda la vida'],['TURISMO','Lo que estudiaste'],['CANARIAS','Islas donde viviste']];
+const N=12,WD=[['PARIS','La ciudad de la torre de hierro'],['LONDRES','Big Ben y autobuses rojos'],['HAMBURGO','Ciudad alemana con un gran puerto'],['IRLANDA','La isla verde donde fuiste reno'],['POLONIA','El país de los gnomos']];
 const DIRS=[[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1],[1,-1],[-1,1]];
 function buildWS(){for(let t=0;t<500;t++){const g=Array(N*N).fill('');let ok=true;
   for(const [w] of [...WD].sort((a,b)=>b[0].length-a[0].length)){let placed=false;
