@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La gincana de los 52</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fiesta cálida y emocionante, de hija a madre
+   IDEA: una invitación de cumpleaños a la luz de las velas, a juego con la tarjeta del concierto
+   PICTURE: polaroids vuestras sobre granate, con velas encendidas de trazo blanco
+   COLOUR and TYPE: granate profundo, crema, oro; DM Serif Display + Inter + Great Vibes para la firma
+   LAYOUT: una columna, una pantalla por prueba, tarjetas crema sobre granate */
+:root{color-scheme:dark;--bg:#4a1222;--bg2:#3a0d1b;--deep:#2a0812;--line:#ffffff26;--ink:#fbf1ea;--soft:#efd5d8;--paper:#fbf1ea;--wine:#4a1222;--gold:#f0c674;--gold2:#c79a3e;--rose:#ff8aa5;--ok:#8fe3bf}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:radial-gradient(80% 50% at 50% 0%,#6a1a31 0%,transparent 70%),radial-gradient(70% 50% at 50% 110%,#2a0812 0%,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.04;text-wrap:balance;margin:0 0 .3em}
+h1{font-size:clamp(44px,12vw,64px)}h2{font-size:clamp(32px,8vw,42px)}
+.script{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(28px,8vw,38px);line-height:1;margin:0 0 6px}
+p{margin:0 0 1em}.wrap{max-width:580px;margin:0 auto;padding:clamp(18px,5vw,40px) 18px 80px}
+.scr{display:none}.scr.on{display:block;animation:in .6s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--paper);color:var(--wine);font:800 16px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 30px #0004}
+.btn:active{transform:translateY(2px)}.btn.ghost{background:transparent;color:var(--soft);border:1px solid var(--line);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.small{font-size:14px;color:var(--soft)}.center{text-align:center}.msg{min-height:1.6em;margin-top:12px}
+.card{background:var(--paper);color:var(--wine);border-radius:18px;box-shadow:0 24px 50px #0006}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section class="scr on" id="home">
+<style>
+.hero{position:relative;height:clamp(280px,78vw,360px);margin:10px 0 22px}
+.pol{position:absolute;background:#fff;padding:8px 8px 34px;box-shadow:0 18px 40px #0007;width:52%}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pol span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 20px "Great Vibes",cursive;color:var(--wine)}
+.pol:nth-child(1){left:0;top:24px;transform:rotate(-8deg)}.pol:nth-child(2){right:0;top:0;transform:rotate(6deg)}.pol:nth-child(3){left:24%;top:38%;transform:rotate(-1deg);z-index:2}
+.lineart{position:absolute;right:-6px;bottom:-14px;width:84px;z-index:3;color:var(--ink)}
+.how{display:grid;gap:10px;list-style:none;padding:0;margin:0 0 22px}
+.how li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:#ffffff0d;border:1px solid var(--line)}
+.how b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--wine);font:800 15px Inter}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 6px}.dots i{height:10px;border-radius:5px;background:#ffffff22}.dots i.on{background:var(--gold)}
+.last{padding:20px 20px 22px;margin:16px 0}.last small{display:block;font:700 12px Inter;letter-spacing:.08em;color:#9b3a55;margin-bottom:6px}.last p{font:400 22px/1.35 "DM Serif Display",serif;margin:0}
+.testbar{display:none;flex-wrap:wrap;gap:6px;margin-top:22px;padding:12px;border:1px dashed var(--gold);border-radius:14px}.test .testbar{display:flex}
+.testbar button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#ffffff0c;color:var(--ink);font:600 13px Inter;cursor:pointer}
+</style>
+<p class="script">Feliz cumple, Mami</p>
+<h1 id="title">La gincana de los 52</h1>
+<div class="hero">
+<figure class="pol" style="margin:0"><img src="img/p30.jpg" alt=""><span>50 y pico</span></figure>
+<figure class="pol" style="margin:0"><img src="img/p75.jpg" alt=""><span>tú y Rihanna</span></figure>
+<figure class="pol" style="margin:0"><img src="img/portada.jpg" alt="" style="object-position:50% 30%"><span>¿lista?</span></figure>
+<svg class="lineart" viewBox="0 0 80 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M14 118V62h20v56M46 118V74h20v44"/><path d="M24 58c-8-8-2-18 0-26 3 8 9 16 0 26zM56 70c-7-7-2-15 0-22 3 7 8 14 0 22"/></svg>
+</div>
+<p id="h-intro">Hoy tu regalo no se entrega: <strong>se gana</strong>. He escondido 6 pruebas por casa y cada una te lleva a la siguiente. La última te lleva hasta él.</p>
+<ul class="how">
+<li><b>1</b><span>Escanea cada código QR con la cámara del móvil.</span></li>
+<li><b>2</b><span>Supera la prueba y recibirás un recuerdo… y una pista con el escondite del siguiente código.</span></li>
+<li><b>3</b><span>Juega siempre con este mismo móvil. Si te atascas, cada prueba tiene una pista.</span></li>
+</ul>
+<p class="small" id="h-prog">Pruebas superadas: 0 de 6</p>
+<div class="dots" id="hdots"></div>
+<div class="card last" id="lastbox" hidden><small>TU SIGUIENTE PISTA</small><p id="lastp"></p></div>
+<p class="small" id="h-cta">La primera prueba ya la tienes en la mano: escanéala para empezar.</p>
+<div id="h-final" hidden><button class="btn" id="go-final">Ver otra vez tu regalo</button></div>
+<div class="testbar" id="testbar"></div>
+</section>
+
+<style>
+.homel{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font:600 14px Inter;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.step{font:700 13px Inter;letter-spacing:.08em;color:var(--gold)}
+.mini{display:flex;gap:5px}.mini i{width:18px;height:6px;border-radius:3px;background:#ffffff26}.mini i.on{background:var(--gold)}
+.lead{color:var(--soft);margin:0 0 18px;font-size:17px}
+.hint{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.hint .ht{flex-basis:100%;background:#ffffff10;border-radius:14px;padding:12px 14px;margin:0}
+.skip{display:none!important}.test .skip{display:inline-flex!important}
+.inp{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.inp input{flex:1 1 200px;min-height:52px;border-radius:999px;border:1px solid #ffffff44;background:#ffffff12;color:var(--ink);font:600 16px Inter,sans-serif;padding:0 20px}.inp input::placeholder{color:#efd5d899}
+.opts{display:grid;gap:10px}.opts button{min-height:54px;padding:10px 20px;border:1px solid #ffffff33;border-radius:16px;background:#ffffff0d;color:var(--ink);font:600 16px Inter;text-align:left;cursor:pointer}
+.opts button.good{border-color:var(--ok);background:#8fe3bf2a}.opts button.bad{border-color:var(--rose);background:#ff8aa52a}
+.qq{font:400 clamp(24px,6vw,30px)/1.2 "DM Serif Display",serif;margin:8px 0 16px}
+.qdots{display:flex;gap:6px;margin:6px 0 4px}.qdots i{flex:1;height:6px;border-radius:3px;background:#ffffff26}.qdots i.on{background:var(--gold)}
+.done{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:#8fe3bf1f;border:1px solid #8fe3bf55;margin:0 0 16px;font-size:15px}
+.early{padding:14px;border-radius:14px;border:1px dashed var(--gold);margin:0 0 18px}.early[hidden]{display:none}
+.qimg{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:16px;border:6px solid #fff;box-shadow:0 16px 34px #0006;margin:4px 0 14px}
+</style>
+
+<section class="scr st" id="s1" data-n="1">
+<style>
+.wd{display:grid;gap:6px;width:min(100%,340px);margin:6px auto 14px}
+.wr{display:grid;gap:6px}
+.wc{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;border:2px solid #ffffff33;font:800 clamp(20px,6vw,28px) Inter;text-transform:uppercase;transition:transform .2s}
+.wc.full{border-color:#ffffff88;transform:scale(1.04)}
+.wc.g{background:#5fb98e;border-color:#5fb98e;color:#fff}.wc.y{background:var(--gold);border-color:var(--gold);color:var(--wine)}.wc.x{background:#ffffff1a;border-color:transparent;color:#ffffff99}
+.kb{display:grid;gap:6px;margin-top:8px}.kr{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1;max-width:40px;min-height:50px;border:0;border-radius:8px;background:#ffffff26;color:var(--ink);font:700 15px Inter;cursor:pointer;padding:0}
+.kb button.wide{flex:1.7;max-width:66px;font-size:12px}
+.kb button.g{background:#5fb98e}.kb button.y{background:var(--gold);color:var(--wine)}.kb button.x{background:#ffffff0d;color:#ffffff55}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--soft);margin:0 0 10px}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+</style>
+<a class="homel" href="#">← Inicio</a><div class="top"><span class="step">PRUEBA 1 DE 6</span><span class="mini"></span></div>
+<h2>Adivina la palabra</h2>
+<p class="lead" id="wlead"></p>
+<p class="legend"><span><i style="background:#5fb98e"></i>Letra en su sitio</span><span><i style="background:var(--gold)"></i>Está, pero en otro sitio</span><span><i style="background:#ffffff1a"></i>No está</span></p>
+<div class="wd" id="wd"></div>
+<p class="msg small center" id="wdmsg" aria-live="polite"></p>
+<div class="kb" id="kb"></div>
+<div class="hint"><button class="btn ghost hb">Ver pista</button><button class="btn ghost skip">Saltar (prueba)</button><p class="ht" hidden id="wdhint"></p></div>
+</section>
+
+<section class="scr st" id="s2" data-n="2">
+<a class="homel" href="#">← Inicio</a><div class="top"><span class="step">PRUEBA 2 DE 6</span><span class="mini"></span></div>
+<h2>¿Dónde estábamos?</h2>
+<p class="lead">Cuatro fotos de tus viajes. Adivina la ciudad de cada una. Si fallas una, vuelta a empezar.</p>
+<div class="qdots" id="tdots"></div>
+<div id="trip"></div>
+<p class="msg small center" id="trmsg" aria-live="polite"></p>
+<div class="hint"><button class="btn ghost hb">Ver pista</button><button class="btn ghost skip">Saltar (prueba)</button><p class="ht" hidden>La de la catedral y la de las estatuillas son la misma ciudad polaca. Y el reno tiene un cartel de Navidad con el nombre de su ciudad.</p></div>
+</section>
+
+<section class="scr st" id="s3" data-n="3">
+<style>
+.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(100%,380px);aspect-ratio:1;margin:12px auto;padding:5px;border-radius:16px;background:var(--paper)}
+.sp button{border:0;padding:0;border-radius:6px;background:url("img/puzzle3.jpg");background-size:400% 400%;cursor:pointer}.sp .e{visibility:hidden}
+.peek[hidden]{display:none}.peek{display:block;width:min(100%,380px);aspect-ratio:1;margin:12px auto;border-radius:16px;background:url("img/puzzle3.jpg") center/cover}
+</style>
+<a class="homel" href="#">← Inicio</a><div class="top"><span class="step">PRUEBA 3 DE 6</span><span class="mini"></span></div>
+<h2>Rihanna lo ha desordenado todo</h2>
+<p class="lead">La diva de la casa ha hecho trizas una de vuestras fotos. Toca las piezas que están junto al hueco para moverlas hasta recomponerla.</p>
+<div class="sp" id="sp"></div>
+<p class="center small" id="pm">Movimientos: 0</p>
+<div class="center"><button class="btn ghost" id="pk">Ver la foto</button></div>
+<div class="peek" id="peek" hidden></div>
+<div class="hint"><button class="btn ghost hb">Ver pista</button><button class="btn ghost skip">Saltar (prueba)</button><p class="ht" hidden>Coloca primero la fila de arriba entera, después la segunda, y las dos últimas columna a columna, de izquierda a derecha.</p></div>
+</section>
+
+<section class="scr st" id="s4" data-n="4">
+<style>
+.ws{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;width:100%;max-width:460px;margin:6px auto 14px;padding:6px;border-radius:16px;background:var(--paper);user-select:none;-webkit-user-select:none}
+.ws button{aspect-ratio:1;border:0;border-radius:5px;padding:0;background:transparent;color:var(--wine);font:800 clamp(12px,3.7vw,18px) Inter,sans-serif;cursor:pointer}
+.ws .f{background:var(--gold)}.ws .sel{background:var(--rose);color:#fff}.ws .no{background:#ff8aa566}
+.clues{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.clues li{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}.clues li b{font-weight:800}
+.clues li.f{background:var(--ok);color:#123;border-color:transparent}
+</style>
+<a class="homel" href="#">← Inicio</a><div class="top"><span class="step">PRUEBA 4 DE 6</span><span class="mini"></span></div>
+<h2>Sopa de letras de Mami</h2>
+<p class="lead">Aquí se esconden 8 palabras sobre ti, pero no te digo cuáles: solo tienes las pistas. Pueden ir en horizontal, en vertical, en diagonal y también del revés. Toca la primera letra de una palabra y luego la última.</p>
+<div class="ws" id="ws"></div>
+<ul class="clues" id="clues"></ul>
+<p class="msg small center" id="wmsg" aria-live="polite"></p>
+<div class="hint"><button class="btn ghost hb">Ver pista</button><button class="btn ghost skip">Saltar (prueba)</button><p class="ht" hidden>Empieza por la más larga: tu plato estrella, de 11 letras. Las palabras van sin tildes.</p></div>
+</section>
+
+<section class="scr st" id="s5" data-n="5">
+<style>.mirror{padding:28px 20px;margin:8px 0 14px;text-align:center;font:400 clamp(24px,6.6vw,32px)/1.3 "DM Serif Display",serif;transform:scaleX(-1)}</style>
+<a class="homel" href="#">← Inicio</a><div class="top"><span class="step">PRUEBA 5 DE 6</span><span class="mini"></span></div>
+<h2>Mírate en el espejo</h2>
+<p class="lead">Este mensaje está escrito al revés. Por suerte, estás justo delante de un espejo.</p>
+<div class="card mirror">La contraseña es la última serie que hemos visto juntas</div>
+<div class="inp"><input id="mi" placeholder="Contraseña" autocomplete="off"><button class="btn" id="mbn">Comprobar</button></div>
+<p class="msg small center" id="mimsg" aria-live="polite"></p>
+<div class="hint"><button class="btn ghost hb">Ver pista</button><button class="btn ghost skip">Saltar (prueba)</button><p class="ht" hidden>Pon la pantalla del móvil mirando al espejo y lee el reflejo. Vale en español o en inglés, y sin preocuparte por las tildes.</p></div>
+</section>
+
+<section class="scr st" id="s6" data-n="6">
+<style>
+.part[hidden]{display:none}
+.reveal{margin:10px 0 18px;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px #0008,0 0 80px #ffb74d33}.reveal img{display:block;width:100%}
+.candles{display:flex;justify-content:center;gap:26px;margin:34px 0 12px}
+.candle{position:relative;width:16px;height:60px;background:linear-gradient(#fbf1ea,#e3cfc4);border-radius:3px}.candle:nth-child(2){height:84px}
+.candle::before{content:"";position:absolute;left:50%;top:-24px;width:14px;height:24px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c8,#ffb74d 55%,#ff7a3d);box-shadow:0 0 22px #ffb74d,0 0 50px #ff9a3d88;animation:fl 1.4s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candle:nth-child(2)::before{animation-delay:.4s}.candle:nth-child(3)::before{animation-delay:.8s}@keyframes fl{0%{transform:scale(1) rotate(-2deg)}100%{transform:scale(1.08,.94) rotate(2deg)}}
+.letter{padding:clamp(22px,6vw,40px);font-size:17.5px;line-height:1.7;margin-top:24px}.letter h2{color:var(--wine)}.letter .sig{font:400 40px "Great Vibes",cursive;margin:6px 0 0}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.gg button{padding:0;border:0;border-radius:8px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#ffffff12}.gg img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:520px){.gg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#lb{position:fixed;inset:0;z-index:10;background:#1a050bf4;display:grid;grid-template-rows:1fr auto;padding:16px}#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:10px;min-height:0;align-self:center;justify-self:center}#lb .bar{display:flex;justify-content:center;gap:10px;padding-top:12px}
+</style>
+<div class="part" id="p6a">
+<a class="homel" href="#">← Inicio</a><div class="top"><span class="step">PRUEBA 6 DE 6 · LA ÚLTIMA</span><span class="mini"></span></div>
+<h2>¿Lo has encontrado?</h2>
+<p class="lead">Si estás leyendo esto, tu regalo está muy cerca. Cuando lo tengas en la mano, escribe <strong>el nombre del hotel</strong> que aparece en él.</p>
+<div class="inp"><input id="hi" placeholder="Nombre del hotel" autocomplete="off"><button class="btn" id="hbn">Lo tengo</button></div>
+<p class="msg small center" id="hmsg" aria-live="polite"></p>
+<div class="center"><button class="btn ghost skip" id="hskip">Saltar (prueba)</button></div>
+</div>
+<div class="part" id="p6b" hidden>
+<div class="candles"><span class="candle"></span><span class="candle"></span><span class="candle"></span></div>
+<p class="script center">¡Lo conseguiste!</p>
+<h1 class="center">Feliz cumpleaños, Mami</h1>
+<div class="reveal"><img src="img/regalo.jpg" alt="Mamá, nos vamos a un concierto a la luz de las velas. Candlelight: Coldplay vs. Ed Sheeran. Domingo 7 de marzo de 2027, 21:00, Salón Real del Gran Hotel Miramar, Málaga. 2 entradas."></div>
+<p class="center">Domingo 7 de marzo de 2027 · 21:00<br>Gran Hotel Miramar, Málaga</p>
+<article class="card letter">
+<h2>Mami:</h2>
+<p>Si estás leyendo esto, has superado la gincana. Ya ves que te conozco bien… o por lo menos lo intento (y Rihanna también).</p>
+<p>Quería regalarte algo que no se pudiera comprar en ninguna tienda: un rato para recordar todo lo que hemos vivido: los gnomos de Wrocław, Cracovia, Irlanda, El cuento de la criada, las tardes de sofá con Rihanna encima, las pizzas, los gazpachuelos y las tortillas.</p>
+<p>Me tuviste con 30 años justos y desde entonces no has dejado de cuidarme. Vas al gimnasio cada día, viajas, te ríes, te pones pelucas naranjas en las fiestas… Ojalá tener tu energía cuando tenga tu edad (o ya puestos, ahora).</p>
+<p>Y ahora, lo mejor: el 7 de marzo nos vamos tú y yo a un concierto a la luz de las velas. Coldplay y Ed Sheeran, al piano. Ve preparando los pañuelos.</p>
+<p>Gracias por todo, por cada día. Te quiero muchísimo.</p>
+<p class="sig">Sol</p>
+</article>
+<section style="margin-top:36px"><h2>Tus recuerdos</h2><p class="small" id="gcount"></p><button class="btn" id="play">Ver como pase de fotos</button><div class="gg" id="gg"></div></section>
+<div style="margin-top:30px"><button class="btn ghost" id="reset">Volver a jugar desde el principio</button></div>
+</div>
+<canvas id="conf"></canvas>
+<div id="lb" hidden><img id="lbi" alt="Recuerdo"><div class="bar"><button class="btn ghost" id="lbp" aria-label="Anterior">‹</button><button class="btn" id="lbc">Cerrar</button><button class="btn ghost" id="lbn" aria-label="Siguiente">›</button></div></div>
+</section>
+
+</main>
+
+<div id="win" hidden>
+<style>
+#win{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:#1a050bd9;backdrop-filter:blur(6px)}#win[hidden]{display:none}
+#win .box{max-width:420px;width:100%;max-height:94vh;overflow:auto;background:var(--bg2);border:1px solid var(--gold);border-radius:24px;padding:22px 18px;text-align:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.8);opacity:0}}
+#win .script{margin-bottom:10px}
+#win figure{margin:4px 10px 16px;background:#fff;padding:8px 8px 10px;transform:rotate(-2deg);box-shadow:0 12px 26px #000a}
+#win figure img{display:block;width:100%;max-height:30vh;object-fit:cover}#win figcaption{color:var(--wine);font:400 22px "Great Vibes",cursive;margin-top:6px}
+#win .next{text-align:left;padding:16px 18px 18px;margin:0 0 16px}
+#win .next small{display:block;font:700 12px Inter;letter-spacing:.08em;color:#9b3a55;margin-bottom:6px}#win .next p{font:400 21px/1.35 "DM Serif Display",serif;margin:0}
+</style>
+<div class="box" role="dialog" aria-live="polite"><p class="script" id="wt">¡Prueba superada!</p><figure><img id="wi" alt="Recuerdo"><figcaption id="wc"></figcaption></figure><div class="card next"><small>SIGUIENTE PISTA</small><p id="wn"></p></div><button class="btn" id="wb">Voy a buscarla</button></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='gincana52';
+let st={done:0,last:'',test:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.done==='number')st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let AC=null;
+function tone(f,d=.18,type='sine',vol=.14,delay=0){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const click=()=>tone(880,.04,'triangle',.05);
+const fail=()=>{tone(220,.25,'sawtooth',.06);tone(160,.35,'sawtooth',.06,.15)};
+const yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.11,i*.11));
+const NOPE=['Mmm… no.','Casi. Bueno, no tan casi.','Rihanna te mira con cara de «¿en serio?».','Respira hondo, como en clase, y vuelve a intentarlo.'];
+const pick=a=>a[Math.random()*a.length|0];
+const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+const norm=v=>v.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();
+
+const CODES=['k2m8','r7q1','w3x9','f6t4','n1z5','v5c6'];
+const MEM=[['p00','El día que te convertiste en Mami'],['p60','Cuando el antojo nos pilló en Polonia'],['rihanna','Rihanna, recién llegada a casa'],['p71','Una campeona de verdad'],['p52','Así somos']];
+const NEXT=['¡Ya lo sabes! Ve a la nevera: la siguiente prueba te está esperando allí.','La siguiente está donde se gratinan tus pizzas. (No lo enciendas.)','Busca donde descansan las zapatillas con las que vas cada día a tu clase de fuerza.','Ahora ve al sitio donde te miras cada mañana antes de salir de casa. Llévate el móvil: lo vas a necesitar.','La última está donde duerme Sol. Debajo de todo. Busca bien.'];
+
+$$('.mini').forEach(m=>m.innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<+m.closest('.st').dataset.n?'on':''}"></i>`).join(''));
+
+function route(){
+  const i=CODES.indexOf(location.hash.slice(1));
+  $$('.scr').forEach(s=>s.classList.remove('on'));
+  if(i<0){$('#home').classList.add('on');renderHome()}
+  else{const s=$('#s'+(i+1));s.classList.add('on');if(i===2)initPuzzle();if(i===5)render6();
+    if(i>0&&st.done<i&&!st.test&&!s.querySelector('.early'))s.insertAdjacentHTML('afterbegin',`<div class="early"><p><strong>¡Te has adelantado!</strong> Esta es la prueba ${i+1}, pero aún te falta alguna anterior.</p><button class="btn ghost" onclick="this.parentElement.hidden=true">Jugarla igualmente</button></div>`);
+    if(st.done>i&&i<5&&!s.querySelector('.done'))s.insertAdjacentHTML('afterbegin',`<div class="done">✓ Esta ya la superaste. Tu pista era: ${NEXT[i]}</div>`)}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+function renderHome(){
+  $('#hdots').innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<st.done?'on':''}"></i>`).join('');
+  $('#h-prog').textContent=`Pruebas superadas: ${st.done} de 6`;
+  $('#lastbox').hidden=!st.last;$('#lastp').textContent=st.last;
+  $('#h-cta').textContent=st.done===0?'La primera prueba ya la tienes en la mano: escanéala para empezar.':st.done>=6?'¡Gincana completada!':'Busca el siguiente código y escanéalo con la cámara.';
+  $('#h-final').hidden=st.done<6;
+  document.body.classList.toggle('test',!!st.test);
+  $('#testbar').innerHTML='<span class="small" style="flex-basis:100%">Modo prueba (solo Sol): abre cualquier prueba</span>'+CODES.map((c,i)=>`<button data-c="${c}">${i+1}</button>`).join('')+'<button data-x="off">Salir del modo prueba</button><button data-x="reset">Reiniciar progreso</button>';
+}
+$('#testbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){location.hash=b.dataset.c;return}
+  if(b.dataset.x==='off'){st.test=false;save();renderHome()}if(b.dataset.x==='reset'){st={done:0,last:'',test:true};save();location.reload()}});
+let taps=0;$('#title').addEventListener('click',()=>{if(++taps>=5){taps=0;st.test=!st.test;save();renderHome()}});
+$('#go-final').addEventListener('click',()=>{location.hash=CODES[5]});
+
+$$('.hb').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelector('.ht').hidden=false;b.hidden=true}));
+
+function solved(n){
+  if(st.done<n)st.done=n;st.last=NEXT[n-1];save();yay();
+  $('#wi').src=`img/${MEM[n-1][0]}.jpg`;$('#wc').textContent=MEM[n-1][1];$('#wn').textContent=NEXT[n-1];$('#win').hidden=false;
+}
+$('#wb').addEventListener('click',()=>{$('#win').hidden=true;location.hash=''});
+$$('.st').forEach(s=>{const b=s.querySelector('.skip:not(#hskip)');if(b)b.addEventListener('click',()=>solved(+s.dataset.n))});
+
+/* opciones con reinicio (pruebas 1 y 2) */
+function quizzer(box,dots,msg,items,onDone){let qi=0;
+  function r(){$(dots).innerHTML=items.map((_,i)=>`<i class="${i<qi?'on':''}"></i>`).join('');const q=items[qi];
+    $(box).innerHTML=`${q.img?`<img class="qimg" src="img/${q.img}.jpg" alt="">`:''}<p class="qq">${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`}
+  $(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$$(box+' button').forEach(x=>x.disabled=true);
+    if(+b.dataset.i===items[qi].a){b.classList.add('good');tone(660,.15,'triangle',.12);tone(880,.2,'triangle',.12,.1);setTimeout(()=>{qi++;if(qi>=items.length){qi=0;r();onDone()}else r()},700)}
+    else{b.classList.add('bad');fail();shake(b);$(msg).textContent='¡Fallo! Vuelta a empezar.';setTimeout(()=>{qi=0;$(msg).textContent='';r()},1500)}});
+  r()}
+quizzer('#trip','#tdots','#trmsg',[
+ {q:'¿En qué ciudad está esta catedral?',img:'p57',o:['Praga','Wrocław','Viena','Budapest'],a:1},
+ {q:'Esta ciudad está llena de estatuillas de… ¿qué?',img:'p56',o:['Duendes','Gnomos','Elfos','Trolls'],a:1},
+ {q:'¿Y delante de qué basílica nos hicimos este selfi?',img:'p69',o:['Varsovia','Cracovia','Budapest','Gdansk'],a:1},
+ {q:'¿Dónde te convertiste en reno?',img:'p76',o:['Dublín','Edimburgo','Cork','Galway'],a:2}],()=>solved(2));
+
+/* 1 · adivina la palabra (cambia aquí la palabra y su pista) */
+const WORD='NEVERA',WHINT='Ahí dentro espera tu gazpachuelo, fresquito.',TRIES=6;
+$('#wlead').textContent=`La palabra secreta es el sitio de la casa donde está escondida la siguiente prueba. Tiene ${WORD.length} letras y tienes ${TRIES} intentos. Escribe cualquier palabra y los colores te dirán si vas bien. Si gastas los ${TRIES} intentos, el tablero se borra y vuelves a empezar.`;
+$('#wdhint').textContent=WHINT;
+let rows=[],cur='',kst={};
+function paintW(){$('#wd').innerHTML=Array.from({length:TRIES},(_,r)=>{const g=rows[r],w=g?g.w:(r===rows.length?cur:'');
+  return `<div class="wr" style="grid-template-columns:repeat(${WORD.length},1fr)">${Array.from({length:WORD.length},(_,c)=>`<div class="wc ${g?g.c[c]:w[c]?'full':''}">${w[c]||''}</div>`).join('')}</div>`}).join('');
+  $$('#kb button[data-k]').forEach(b=>{b.className=(b.classList.contains('wide')?'wide ':'')+(kst[b.dataset.k]||'')})}
+const KR=['QWERTYUIOP','ASDFGHJKLÑ','⏎ZXCVBNM⌫'];
+$('#kb').innerHTML=KR.map(r=>`<div class="kr">${[...r].map(k=>k==='⏎'?'<button class="wide" data-k="ENTER">ENVIAR</button>':k==='⌫'?'<button class="wide" data-k="DEL" aria-label="Borrar">⌫</button>':`<button data-k="${k}">${k}</button>`).join('')}</div>`).join('');
+function score(w){const c=Array(WORD.length).fill('x'),left={};
+  [...WORD].forEach((ch,i)=>{if(w[i]===ch)c[i]='g';else left[ch]=(left[ch]||0)+1});
+  [...w].forEach((ch,i)=>{if(c[i]!=='g'&&left[ch]){c[i]='y';left[ch]--}});return c}
+function keyW(k){if($('#s1').classList.contains('on')===false)return;
+  if(k==='DEL'){cur=cur.slice(0,-1);paintW();return}
+  if(k==='ENTER'){if(cur.length<WORD.length){shake($('#wd'));$('#wdmsg').textContent=`Faltan letras: son ${WORD.length}.`;return}
+    const c=score(cur);rows.push({w:cur,c});const RK={x:1,y:2,g:3};[...cur].forEach((ch,i)=>{const p=kst[ch];if(!p||RK[c[i]]>RK[p])kst[ch]=c[i]});
+    const won=cur===WORD;cur='';paintW();
+    if(won){$('#wdmsg').textContent='¡Era '+WORD+'!';tone(660,.15,'triangle',.12);setTimeout(()=>solved(1),900);return}
+    if(rows.length>=TRIES){fail();$('#wdmsg').textContent='¡Se acabaron los intentos! El tablero se borra.';setTimeout(()=>{rows=[];kst={};$('#wdmsg').textContent='';paintW()},2000);return}
+    $('#wdmsg').textContent=`Te quedan ${TRIES-rows.length} intentos.`;click();return}
+  if(cur.length<WORD.length&&rows.length<TRIES){cur+=k;click();paintW()}}
+$('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)keyW(b.dataset.k)});
+document.addEventListener('keydown',e=>{if(!$('#s1').classList.contains('on')||e.target.tagName==='INPUT')return;
+  if(e.key==='Enter')keyW('ENTER');else if(e.key==='Backspace')keyW('DEL');else if(/^[a-zñ]$/i.test(e.key))keyW(e.key.toUpperCase())});
+paintW();
+
+/* 3 · puzzle 4×4 */
+const N4=4,E4=15;let tiles=[],moves=0,pzReady=false;
+function nb(e){const r=e/N4|0,c=e%N4,o=[];if(r>0)o.push(e-N4);if(r<N4-1)o.push(e+N4);if(c>0)o.push(e-1);if(c<N4-1)o.push(e+1);return o}
+function initPuzzle(){if(pzReady)return;pzReady=true;tiles=[...Array(16).keys()];let e=E4,prev=-1;
+  for(let k=0;k<400||tiles.every((t,i)=>t===i);k++){const o=nb(e).filter(x=>x!==prev);const m=o[Math.random()*o.length|0];[tiles[e],tiles[m]]=[tiles[m],tiles[e]];prev=e;e=m}moves=0;drawP()}
+function drawP(){$('#sp').innerHTML=tiles.map((t,i)=>`<button data-i="${i}" class="${t===E4?'e':''}" aria-label="Pieza ${t+1}" style="background-position:${(t%N4)*100/3}% ${(t/N4|0)*100/3}%"></button>`).join('');$('#pm').textContent=`Movimientos: ${moves}`}
+$('#sp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,em=tiles.indexOf(E4);if(!nb(em).includes(i))return;
+  [tiles[em],tiles[i]]=[tiles[i],tiles[em]];moves++;tone(500+tiles[em]*20,.05,'triangle',.07);drawP();
+  if(tiles.every((t,k)=>t===k)){$$('#sp button').forEach(x=>x.classList.remove('e'));setTimeout(()=>{pzReady=false;solved(3)},900)}});
+$('#pk').addEventListener('click',()=>{const p=$('#peek');p.hidden=!p.hidden;$('#pk').textContent=p.hidden?'Ver la foto':'Ocultar la foto'});
+
+/* 4 · sopa de letras */
+const N=12,WD=[['GAZPACHUELO','Tu plato estrella'],['TORTILLA','…de patatas'],['PIZZA','Tu otra debilidad'],['RIHANNA','La diva de la casa'],['GIMNASIO','Donde vas cada día'],['UNICAJA','Tu banco de toda la vida'],['TURISMO','Lo que estudiaste'],['CANARIAS','Islas donde viviste']];
+const DIRS=[[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1],[1,-1],[-1,1]];
+function buildWS(){for(let t=0;t<500;t++){const g=Array(N*N).fill('');let ok=true;
+  for(const [w] of [...WD].sort((a,b)=>b[0].length-a[0].length)){let placed=false;
+    for(let k=0;k<400&&!placed;k++){const[dr,dc]=DIRS[Math.random()*8|0],r=Math.random()*N|0,c=Math.random()*N|0,er=r+dr*(w.length-1),ec=c+dc*(w.length-1);if(er<0||er>=N||ec<0||ec>=N)continue;
+      let fits=true;for(let j=0;j<w.length;j++){const x=g[(r+dr*j)*N+c+dc*j];if(x&&x!==w[j]){fits=false;break}}
+      if(fits){for(let j=0;j<w.length;j++)g[(r+dr*j)*N+c+dc*j]=w[j];placed=true}}
+    if(!placed){ok=false;break}}
+  if(ok){const L='ABCDEFGHIJLMNOPRSTUVZ';return g.map(x=>x||L[Math.random()*L.length|0])}}}
+const grid=buildWS();let wf=new Set(),selA=null;
+$('#ws').innerHTML=grid.map((l,i)=>`<button data-i="${i}" aria-label="${l}">${l}</button>`).join('');
+$('#clues').innerHTML=WD.map(([w,c],i)=>`<li data-i="${i}">${c} <b>(${w.length})</b></li>`).join('');
+const cells=$$('#ws button');
+$('#ws').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;click();
+  if(selA===null){selA=i;b.classList.add('sel');return}
+  if(selA===i){b.classList.remove('sel');selA=null;return}
+  const r1=selA/N|0,c1=selA%N,r2=i/N|0,c2=i%N,dr=Math.sign(r2-r1),dc=Math.sign(c2-c1),len=Math.max(Math.abs(r2-r1),Math.abs(c2-c1))+1;
+  cells[selA].classList.remove('sel');
+  if(!(r1===r2||c1===c2||Math.abs(r2-r1)===Math.abs(c2-c1))){selA=i;b.classList.add('sel');return}
+  const idx=[];for(let j=0;j<len;j++)idx.push((r1+dr*j)*N+c1+dc*j);
+  const s=idx.map(k=>grid[k]).join(''),rv=[...s].reverse().join('');selA=null;
+  const wi=WD.findIndex(([w],k)=>!wf.has(k)&&(w===s||w===rv));
+  if(wi>=0){wf.add(wi);idx.forEach(k=>cells[k].classList.add('f'));const li=$(`#clues li[data-i="${wi}"]`);li.classList.add('f');li.innerHTML=`<b>${WD[wi][0]}</b>`;
+    tone(700,.15,'triangle',.12);tone(1050,.2,'triangle',.12,.1);$('#wmsg').textContent=`¡${WD[wi][0]}! Te quedan ${WD.length-wf.size}.`;if(wf.size===WD.length)setTimeout(()=>solved(4),800)}
+  else{idx.forEach(k=>cells[k].classList.add('no'));setTimeout(()=>idx.forEach(k=>cells[k].classList.remove('no')),450);fail();$('#wmsg').textContent='Esa no es ninguna de las palabras.'}});
+
+/* 5 · espejo */
+function tryM(){const v=norm($('#mi').value);if(['elcuentodelacriada','cuentodelacriada','thehandmaidstale','handmaidstale'].includes(v)){$('#mimsg').textContent='';solved(5)}else{fail();shake($('#mi'));$('#mimsg').textContent=v?pick(NOPE):'Escribe algo primero.'}}
+$('#mbn').addEventListener('click',tryM);$('#mi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryM()}});
+
+/* 6 · regalo */
+function render6(){const open=st.done>=6;$('#p6a').hidden=open;$('#p6b').hidden=!open;if(open)showGal()}
+function win6(){st.done=6;st.last='';save();render6();window.scrollTo({top:0,behavior:'smooth'});party()}
+function tryH(){const v=norm($('#hi').value);if(v.includes('miramar'))win6();else{fail();shake($('#hi'));$('#hmsg').textContent=v?'Ese no es el hotel. ¿Seguro que lo has encontrado?':'Primero tienes que encontrarlo.'}}
+$('#hbn').addEventListener('click',tryH);$('#hi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryH()}});
+$('#hskip').addEventListener('click',win6);
+function party(){yay();setTimeout(()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.6,'triangle',.09,i*.16)),400);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=$('#conf'),cx=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,C=['#f0c674','#ff8aa5','#fbf1ea','#ffb74d','#8fe3bf'];
+  const P=Array.from({length:190},()=>({x:Math.random()*W,y:-20-Math.random()*H*.7,vx:(Math.random()-.5)*2.4,vy:2+Math.random()*3.5,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:6+Math.random()*7,c:C[Math.random()*C.length|0]}));
+  let f=0;(function loop(){cx.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(++f<340)requestAnimationFrame(loop);else cx.clearRect(0,0,W,H)})()}
+const G=[0,10,...Array.from({length:82},(_,i)=>i).filter(i=>i!==0&&i!==10)].map(i=>`img/p${String(i).padStart(2,'0')}.jpg`);
+let gi=0,timer=null;
+function showGal(){$('#gcount').textContent=`${G.length} momentos contigo. Toca cualquiera para verlo en grande.`;if(!$('#gg').children.length)$('#gg').innerHTML=G.map((g,i)=>`<button data-i="${i}" aria-label="Recuerdo ${i+1}"><img loading="lazy" src="${g}" alt=""></button>`).join('')}
+function lb(i){gi=(i+G.length)%G.length;$('#lbi').src=G[gi];$('#lb').hidden=false}
+function stop(){clearInterval(timer);timer=null}
+$('#gg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();lb(+b.dataset.i)}});
+$('#lbp').addEventListener('click',()=>{stop();lb(gi-1)});$('#lbn').addEventListener('click',()=>{stop();lb(gi+1)});$('#lbc').addEventListener('click',()=>{stop();$('#lb').hidden=true});
+$('#play').addEventListener('click',()=>{stop();lb(0);timer=setInterval(()=>lb(gi+1),3000)});
+document.addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='ArrowRight')lb(gi+1);if(e.key==='ArrowLeft')lb(gi-1);if(e.key==='Escape'){stop();$('#lb').hidden=true}});
+$('#reset').addEventListener('click',()=>{st={done:0,last:'',test:false};save();location.hash='';location.reload()});
+
+route();
+}
+</script>
+</body>
+</html>
