@@ -125,17 +125,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <section class="scr st" id="s3" data-n="3">
 <style>
 .sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(100%,380px);aspect-ratio:1;margin:12px auto;padding:5px;border-radius:16px;background:var(--paper)}
-.sp button{border:0;padding:0;border-radius:6px;background:url("img/puzzle3.jpg");background-size:400% 400%;cursor:pointer}.sp .e{visibility:hidden}
+.sp button{border:0;padding:0;border-radius:6px;background:url("img/puzzle3.jpg");background-size:400% 400%;cursor:pointer;transition:transform .15s,box-shadow .15s}.sp .sel{transform:scale(.9);box-shadow:0 0 0 4px var(--gold);position:relative;z-index:1}
 .peek[hidden]{display:none}.peek{display:block;width:min(100%,380px);aspect-ratio:1;margin:12px auto;border-radius:16px;background:url("img/puzzle3.jpg") center/cover}
 </style>
 <a class="homel" href="#">← Inicio</a><div class="top"><span class="step">PRUEBA 3 DE 6</span><span class="mini"></span></div>
 <h2>Rihanna lo ha desordenado todo</h2>
-<p class="lead">La diva de la casa ha hecho trizas una de vuestras fotos. Toca las piezas que están junto al hueco para moverlas hasta recomponerla.</p>
+<p class="lead">La diva de la casa ha hecho trizas una de vuestras fotos. Toca una pieza y después otra para cambiarlas de sitio, hasta recomponer la foto entera.</p>
 <div class="sp" id="sp"></div>
-<p class="center small" id="pm">Movimientos: 0</p>
+<p class="center small" id="pm">Cambios: 0</p>
 <div class="center"><button class="btn ghost" id="pk">Ver la foto</button></div>
 <div class="peek" id="peek" hidden></div>
-<div class="hint"><button class="btn ghost hb">Ver pista</button><button class="btn ghost skip">Saltar (prueba)</button><p class="ht" hidden>Coloca primero la fila de arriba entera, después la segunda, y las dos últimas columna a columna, de izquierda a derecha.</p></div>
+<div class="hint"><button class="btn ghost hb">Ver pista</button><button class="btn ghost skip">Saltar (prueba)</button><p class="ht" hidden>Empieza por las esquinas y los bordes, y fíjate en las caras. Puedes ver la foto entera con el botón «Ver la foto».</p></div>
 </section>
 
 <section class="scr st" id="s4" data-n="4">
@@ -327,15 +327,17 @@ document.addEventListener('keydown',e=>{if(!$('#s1').classList.contains('on')||e
   if(e.key==='Enter')keyW('ENTER');else if(e.key==='Backspace')keyW('DEL');else if(/^[a-zñ]$/i.test(e.key))keyW(e.key.toUpperCase())});
 paintW();
 
-/* 3 · puzzle 4×4 */
-const N4=4,E4=15;let tiles=[],moves=0,pzReady=false;
-function nb(e){const r=e/N4|0,c=e%N4,o=[];if(r>0)o.push(e-N4);if(r<N4-1)o.push(e+N4);if(c>0)o.push(e-1);if(c<N4-1)o.push(e+1);return o}
-function initPuzzle(){if(pzReady)return;pzReady=true;tiles=[...Array(16).keys()];let e=E4,prev=-1;
-  for(let k=0;k<400||tiles.every((t,i)=>t===i);k++){const o=nb(e).filter(x=>x!==prev);const m=o[Math.random()*o.length|0];[tiles[e],tiles[m]]=[tiles[m],tiles[e]];prev=e;e=m}moves=0;drawP()}
-function drawP(){$('#sp').innerHTML=tiles.map((t,i)=>`<button data-i="${i}" class="${t===E4?'e':''}" aria-label="Pieza ${t+1}" style="background-position:${(t%N4)*100/3}% ${(t/N4|0)*100/3}%"></button>`).join('');$('#pm').textContent=`Movimientos: ${moves}`}
-$('#sp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,em=tiles.indexOf(E4);if(!nb(em).includes(i))return;
-  [tiles[em],tiles[i]]=[tiles[i],tiles[em]];moves++;tone(500+tiles[em]*20,.05,'triangle',.07);drawP();
-  if(tiles.every((t,k)=>t===k)){$$('#sp button').forEach(x=>x.classList.remove('e'));setTimeout(()=>{pzReady=false;solved(3)},900)}});
+/* 3 · puzzle: tocar dos piezas para intercambiarlas */
+let tiles=[],moves=0,pzReady=false,pick1=null;
+function initPuzzle(){if(pzReady)return;pzReady=true;tiles=[...Array(16).keys()];
+  do{for(let i=15;i>0;i--){const j=Math.random()*(i+1)|0;[tiles[i],tiles[j]]=[tiles[j],tiles[i]]}}while(tiles.filter((t,i)=>t===i).length>2);
+  moves=0;pick1=null;drawP()}
+function drawP(){$('#sp').innerHTML=tiles.map((t,i)=>`<button data-i="${i}" class="${pick1===i?'sel':''} ${t===i?'ok':''}" aria-label="Pieza" style="background-position:${(t%4)*100/3}% ${(t/4|0)*100/3}%"></button>`).join('');$('#pm').textContent=`Cambios: ${moves}`}
+$('#sp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+  if(pick1===null){pick1=i;click();drawP();return}
+  if(pick1===i){pick1=null;drawP();return}
+  [tiles[pick1],tiles[i]]=[tiles[i],tiles[pick1]];pick1=null;moves++;tone(520,.06,'triangle',.08);drawP();
+  if(tiles.every((t,k)=>t===k)){setTimeout(()=>{pzReady=false;solved(3)},900)}});
 $('#pk').addEventListener('click',()=>{const p=$('#peek');p.hidden=!p.hidden;$('#pk').textContent=p.hidden?'Ver la foto':'Ocultar la foto'});
 
 /* 4 · sopa de letras */
